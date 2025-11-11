@@ -1,0 +1,33 @@
+<IfModule mod_rewrite.c>
+
+RewriteEngine on
+RewriteBase /admin/
+RewriteRule ^index\.php$ - [L] 
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^Category?$ category.php
+RewriteRule ^Website?$ website_setting.php
+RewriteRule ^About?$ about_us.php
+RewriteRule ^Settings?$ settings.php
+RewriteRule ^Profile?$ profile.php
+RewriteRule ^ChangePassword?$ change_password.php
+RewriteRule ^Contact?$ user_query.php
+RewriteRule ^Gallery?$ gallery.php
+RewriteRule ^BlogTags?$ blog_tag.php
+RewriteRule ^Content?$ home_content.php
+RewriteRule ^AddBlog?$ add_blog.php
+RewriteRule ^Blogs?$ blog.php
+RewriteRule ^UpdateGallery/([0-9a-zA-Z,."&'()=_-]+)?$ edit_gallery.php?id=$1
+RewriteRule ^UpdateCategory/([0-9a-zA-Z,."&'()=_-]+)?$ edit_category.php?id=$1
+RewriteRule ^UpdateBlog/([0-9a-zA-Z,."&'()=_-]+)?$ edit_blog.php?id=$1
+RewriteRule ^UpdateSlider/([0-9a-zA-Z,."&'()=_-]+)?$ edit_slider.php?id=$1
+RewriteRule ^Slider?$ slider.php
+RewriteRule ^About?$ about.php
+RewriteRule ^Social?$ social.php
+RewriteRule ^Permotions?$ services.php
+RewriteRule ^Dashboard?$ dashboard.php
+
+RewriteRule ^Signout?$ logout.php
+#RewriteRule ^(.*)$ $1.php [NC,L] 
+ErrorDocument 404 404.php
+</IfModule>

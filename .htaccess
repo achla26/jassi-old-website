@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+
+RewriteEngine on
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^about?$ about_us.php
+RewriteRule ^contact?$ contact_us.php
+RewriteRule ^gallery/([0-9a-zA-Z,."&'()=_-]+)/([0-9a-zA-Z,."&'()=_-]+)?$ gallery.php?id=$1
+RewriteRule ^story/([0-9a-zA-Z,."&'()=_-]+)/([0-9a-zA-Z,."&'()=_-]+)?$ blog_detail.php?id=$1
+RewriteRule ^tags/([0-9a-zA-Z,."&'()=_-]+)/([0-9a-zA-Z,."&'()=_-]+)?$ tag.php?id=$1
+RewriteRule ^blog?$ blog.php
+#RewriteRule ^(.*)$ $1.php [NC,L] 
+ErrorDocument 404 404.php
+</IfModule>
